@@ -1,0 +1,44 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: a2h-gateway
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: user-service
+          uri: lb://a2h-user
+          predicates:
+            - Path=/api/user/**
+
+        - id: product-service
+          uri: lb://a2h-product
+          predicates:
+            - Path=/api/product/**
+
+        - id: order-service
+          uri: lb://a2h-order
+          predicates:
+            - Path=/api/order/**
+
+        - id: message-service
+          uri: lb://a2h-message
+          predicates:
+            - Path=/api/message/**
+
+        - id: web-frontend
+          uri: lb://a2h-web
+          predicates:
+            - Path=/**
